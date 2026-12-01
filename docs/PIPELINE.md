@@ -34,6 +34,8 @@ video.mp4 --video_to_frames--> frames/ --selection.json + pick--> final/ --expor
 4. **Pose image**: the provider's image mode, with the reference attached and the image
    prompt.
 5. **Video**: the provider turns the pose image into a short video using the video prompt.
+   For precise or multi-action clips, write the video prompt as a second-by-second script:
+   see `docs/SCRIPT-PROMPTS.md`.
 6. **Frames**: ffmpeg cuts the video at the configured fps.
 7. **Selection**: `selection.json` says which frames make the animation. `pick.py` copies
    them, renumbered, to `final/`.
