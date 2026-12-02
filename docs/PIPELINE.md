@@ -121,3 +121,6 @@ first"). Claude picks the cheapest level that fixes it:
 Fixes go into `characters.json`, so every later regenerate keeps them. Every take is kept
 in `history/`, so "go back to the previous one" is `versions.py restore`. After each change
 Claude shows the new contact sheet and GIF, and the loop repeats until you're happy.
+
+For the whole process of making one fighter (kit, design, stance image, clip plan, picking, testing) see
+[WORKFLOW.md](WORKFLOW.md) and [CLIP-PLAN.md](CLIP-PLAN.md).
