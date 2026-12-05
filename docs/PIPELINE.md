@@ -34,6 +34,8 @@ video.mp4 --video_to_frames--> frames/ --selection.json + pick--> final/ --expor
 4. **Pose image**: the provider's image mode, with the reference attached and the image
    prompt.
 5. **Video**: the provider turns the pose image into a short video using the video prompt.
+   For precise or multi-action clips, write the video prompt as a second-by-second script:
+   see `docs/SCRIPT-PROMPTS.md`.
 6. **Frames**: ffmpeg cuts the video at the configured fps.
 7. **Selection**: `selection.json` says which frames make the animation. `pick.py` copies
    them, renumbered, to `final/`.
@@ -102,6 +104,7 @@ What worked well:
 | `characters/characters.json` | Per character: `reference`, `background`, and per action `pose`, `motion`, plus feedback fixes `image_fix` / `video_fix`. |
 | `setup.py` | `init`, `action`, `character`, `slots`. |
 | `make_prompts.py <char> <action>` | Builds the prompts and saves `prompts.txt`. |
+| `script_prompt.py <char> <clip>` | Optional: prints a script prompt (camera + script + lock + reminder), with warnings. See `SCRIPT-PROMPTS.md`. |
 | `grab.py <char> <action> video\|image <id>` | Waits for that exact download, moves it in, then runs frames and review. |
 | `video_to_frames.py <char> <action> [fps]` | `video.mp4` -> `frames/`. |
 | `review.py <char> <action> [--all] [--from N --to N --step N] [--crop]` | Numbered contact sheet plus a preview GIF in `review/`. A range and step for long clips; `--crop` makes the figure bigger. |
