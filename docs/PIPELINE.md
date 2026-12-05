@@ -42,6 +42,19 @@ video.mp4 --video_to_frames--> frames/ --selection.json + pick--> final/ --expor
    `export/frame_NN.png`, `export/sheet.png` and `export/sheet.json` (frame size, count,
    fps, loop, facing). Import those into any engine.
 
+## The start image
+The video model starts from the pose image, and it reacts to everything in it, not only
+the character. Two things helped most in one project's 170-clip run:
+- **One flat background, no box.** A pose that was cropped or pasted from another
+  picture often sits inside a rectangle of a slightly different green. Clips made from
+  such images zoomed in far more often (16 of 45, against 0 of 98 from seamless ones).
+  `start_image.py <source> <out.jpg>` keys the character out and puts it on one flat
+  canvas in the provider's own size and background colour (`start_size`,
+  `background_rgb` in the provider file). Check `<out>-check.png`: it must be one flat tone.
+- **The same size and spot for every action.** `--body` (figure height / frame height,
+  default 0.57) and `--feet` (feet line, default 0.80) leave room for reaches and
+  knockbacks, and let `check.py --start` compare every clip with the same image.
+
 ## Writing action prompts
 Templates live in `pipeline/actions.json` and are shared by every character. Slots:
 | Slot | Filled from |
@@ -92,6 +105,7 @@ What worked well:
 | `grab.py <char> <action> video\|image <id>` | Waits for that exact download, moves it in, then runs frames and review. |
 | `video_to_frames.py <char> <action> [fps]` | `video.mp4` -> `frames/`. |
 | `review.py <char> <action> [--all] [--from N --to N --step N] [--crop]` | Numbered contact sheet plus a preview GIF in `review/`. A range and step for long clips; `--crop` makes the figure bigger. |
+| `start_image.py <source> <out.jpg> [--body F] [--feet F]` | The character on one flat canvas in the provider's size and colour, plus a check image. |
 | `check.py <char> <action> [--start IMG]` | Measures zoom, edge touches and the background over the clip; PASS, WARN or FAIL. Read-only. |
 | `pick.py <char> <action>` | `selection.json` -> `final/`. |
 | `export.py <char> <action> [--size H]` | `final/` -> transparent `export/` plus a sprite sheet. |
