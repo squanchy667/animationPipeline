@@ -73,6 +73,12 @@ What worked well:
   - White only works for characters with a dark outline.
 - **Check the contact sheet every time.** Videos drift: a prop vanishes, an object breaks,
   the character turns toward the camera. That is what the feedback levels are for.
+- **Measure the clip, then look at it.** `check.py <char> <action>` measures the camera:
+  the figure's size at the end against the start (a clip that ends in its start pose should
+  end at 1.00), the size over the whole clip, edge touches and a clean background. Add
+  `--start pose.jpg` to also compare the first and last frame with the start image. A WARN
+  on zoom can be fixed by scaling at export; a FAIL needs a new video. It can't see a turn
+  to the camera, a changed look or an extra prop: the contact sheet is still needed.
 
 ## Files
 | File | What |
@@ -86,6 +92,7 @@ What worked well:
 | `grab.py <char> <action> video\|image <id>` | Waits for that exact download, moves it in, then runs frames and review. |
 | `video_to_frames.py <char> <action> [fps]` | `video.mp4` -> `frames/`. |
 | `review.py <char> <action> [--all]` | Numbered contact sheet plus a preview GIF in `review/`. |
+| `check.py <char> <action> [--start IMG]` | Measures zoom, edge touches and the background over the clip; PASS, WARN or FAIL. Read-only. |
 | `pick.py <char> <action>` | `selection.json` -> `final/`. |
 | `export.py <char> <action> [--size H]` | `final/` -> transparent `export/` plus a sprite sheet. |
 | `frame_edit.py` | Single-frame fixes: replace, blend, erase, put (an AI-edited frame), undo. |
