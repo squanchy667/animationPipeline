@@ -91,7 +91,7 @@ What worked well:
 | `make_prompts.py <char> <action>` | Builds the prompts and saves `prompts.txt`. |
 | `grab.py <char> <action> video\|image <id>` | Waits for that exact download, moves it in, then runs frames and review. |
 | `video_to_frames.py <char> <action> [fps]` | `video.mp4` -> `frames/`. |
-| `review.py <char> <action> [--all]` | Numbered contact sheet plus a preview GIF in `review/`. |
+| `review.py <char> <action> [--all] [--from N --to N --step N] [--crop]` | Numbered contact sheet plus a preview GIF in `review/`. A range and step for long clips; `--crop` makes the figure bigger. |
 | `check.py <char> <action> [--start IMG]` | Measures zoom, edge touches and the background over the clip; PASS, WARN or FAIL. Read-only. |
 | `pick.py <char> <action>` | `selection.json` -> `final/`. |
 | `export.py <char> <action> [--size H]` | `final/` -> transparent `export/` plus a sprite sheet. |
