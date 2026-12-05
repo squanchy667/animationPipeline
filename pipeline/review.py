@@ -9,16 +9,12 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-from paths import action_dir, args_or_usage, load_selection, raw_frames, selected_frames
+from paths import action_dir, args_or_usage, frame_number, load_selection, raw_frames, selected_frames
 
 THUMB_W = 220
 COLUMNS = 8
 GIF_W = 360
 LABEL_SIZE = 22
-
-
-def number_of(path) -> int:
-    return int(path.stem.split("_")[1])
 
 
 def contact_sheet(paths: list, out) -> None:
@@ -32,7 +28,7 @@ def contact_sheet(paths: list, out) -> None:
         x, y = (i % COLUMNS) * THUMB_W, (i // COLUMNS) * thumb_h
         sheet.paste(Image.open(path).convert("RGB").resize((THUMB_W, thumb_h)), (x, y))
         draw.rectangle((x, y, x + 44, y + LABEL_SIZE + 6), fill="black")
-        draw.text((x + 4, y + 2), str(number_of(path)), fill="white", font=font)
+        draw.text((x + 4, y + 2), str(frame_number(path)), fill="white", font=font)
     sheet.save(out)
 
 
