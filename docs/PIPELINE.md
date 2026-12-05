@@ -1,7 +1,8 @@
 # The pipeline in detail
 
 How a character goes from one picture to sprite animations, and how an animation is
-fixed from feedback. Claude Code runs it with three skills:
+fixed from feedback. For a whole character set, the working method (stages, gates, numbers) is in
+`METHOD.md`, with checklists in `CHECKLISTS.md`. Claude Code runs it with three skills:
 - `/setup-pipeline`: choose the AI, define your animations, add characters
 - `/generate-animation`: make them
 - `/animation-feedback`: revise them
